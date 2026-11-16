@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "skiss": {
+      "type": "http",
+      "url": "https://app.skiss.co/mcp"
+    }
+  }
+}

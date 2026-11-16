@@ -1,0 +1,17 @@
+{
+  "name": "skiss",
+  "description": "Build from the websites you've saved in Skiss. Search your library, pull a Design.md measured from a site's own CSS, and build pages in the style of the sites you admire.",
+  "version": "1.0.0",
+  "mcpServers": "./.mcp.json",
+  "author": {
+    "name": "Skiss",
+    "email": "support@skiss.co",
+    "url": "https://skiss.co"
+  },
+  "homepage": "https://skiss.co",
+  "privacyPolicyUrl": "https://app.skiss.co/privacy",
+  "repository": "https://github.com/cconnectm/skiss-plugin",
+  "license": "MIT",
+  "icon": "./icon.png",
+  "keywords": ["design", "design-md", "design-system", "websites", "references", "frontend", "mcp"]
+}
