@@ -10,8 +10,19 @@
   },
   "homepage": "https://skiss.co",
   "privacyPolicyUrl": "https://app.skiss.co/privacy",
+  "termsOfServiceUrl": "https://app.skiss.co/terms",
+  "supportUrl": "https://app.skiss.co/support#claude",
+  "documentationUrl": "https://app.skiss.co/support#claude",
   "repository": "https://github.com/cconnectm/skiss-plugin",
   "license": "MIT",
   "icon": "./icon.png",
-  "keywords": ["design", "design-md", "design-system", "websites", "references", "frontend", "mcp"]
+  "keywords": [
+    "design",
+    "design-md",
+    "design-system",
+    "websites",
+    "references",
+    "frontend",
+    "mcp"
+  ]
 }
