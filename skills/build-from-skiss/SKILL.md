@@ -7,8 +7,6 @@ description: Build a page, section or component in the style of websites the use
 
 Skiss keeps the websites the user has saved, with every value measured from each site's own CSS. Build from those measurements, not from memory of what a site looks like. Then measure what you built the same way and fix the drift. A build isn't done until the check says it matches.
 
-**Skill root:** the folder holding this file (`$SKILL` below: use its absolute path in commands). `scripts/skiss-check.mjs` is the checker.
-
 **Needs the Skiss connector** (tools such as `search_library` and `get_site_design_md`). If those tools aren't available, stop and tell the user how to connect, then wait:
 - Claude (web or desktop): Settings › Connectors › Browse connectors, find Skiss, Connect, then Allow.
 - Claude Code: `claude mcp add --transport http skiss https://app.skiss.co/mcp`, then start a new session.
@@ -51,21 +49,15 @@ Run the build in a browser and measure it. Use the production build when there i
 
 - Next.js: `npm run build && npx next start -p 4400` in the background. Static output: `npx serve <dist> -l 4400` or any static server. A single HTML file: `python3 -m http.server 4400`.
 
-The checker needs Playwright and axe-core. Use the project's own if it has them (`node -e "require.resolve('playwright')"`); otherwise install once outside the project:
+Open it at 1440px and 390px wide with the browser tool you have (Playwright or Puppeteer in the project, or your own browser tool) and read the computed style of every visible element: text colour, background and border colours, font family, size, weight, line height and letter-spacing, corner radius, padding and gaps. Leave code samples (`pre`, `code`) out. Compare each value with the Design.md's YAML tokens and list every mismatch, with how many elements use it and one example element:
+- a colour more than a hair away (about ΔE 3) from every token colour, component colours included,
+- a font family that isn't a token face (ignore words like "Variable" in the name),
+- a size or weight that isn't on the type scale,
+- a corner that isn't a token radius, and spacing off the grid.
 
-```bash
-mkdir -p ~/.cache/skiss && cd ~/.cache/skiss && npm init -y >/dev/null && npm i -D playwright axe-core && npx playwright install chromium
-```
+Check accessibility too: run axe-core if the project has it, otherwise at least check text contrast (4.5:1, or 3:1 for 24px and up). Take a screenshot at each width and save the report in `.skiss-check/`.
 
-Then:
-
-```bash
-node $SKILL/scripts/skiss-check.mjs http://localhost:4400 --design DESIGN.md --out .skiss-check
-```
-
-It opens the page at 1440px and 390px, reads the computed style of every visible element, and writes `.skiss-check/report.md`: every colour, font, type size, weight, corner and spacing value that isn't in the Design.md, with how often it's used and an example element; axe-core's accessibility failures; the largest paint time; and screenshots of each width.
-
-**Then look.** Open `.skiss-check/1440px-first-screen.png` next to the reference's first-screen picture from step 2. Compare the things numbers can't: the headline's scale against the page, the space around it, alignment, and how busy it is.
+**Then look.** Open the 1440px screenshot next to the reference's first-screen picture from step 2. Compare the things numbers can't: the headline's scale against the page, the space around it, alignment, and how busy it is.
 
 **Fix and run it again** until:
 - no colour off the Design.md is used on more than two elements (one-offs need a reason you can state),

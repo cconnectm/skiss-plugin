@@ -7,8 +7,6 @@ description: Review a website or local build against the sites the user saved in
 
 Score a site against references the user chose and saved in Skiss: how close it is to them, how well it holds together, and whether people can use it. Every score comes with the measurement or the screenshot behind it. Nothing is scored from the code, the owner's intentions or memory of a site.
 
-**Skill root:** the folder holding this file (`$SKILL`; use its absolute path in commands). `scripts/skiss-check.mjs` measures the page.
-
 **Needs the Skiss connector.** If tools like `get_site_design_md` aren't available, tell the user how to connect (Claude: Settings › Connectors › Browse connectors › Skiss; Claude Code: `claude mcp add --transport http skiss https://app.skiss.co/mcp` and a new session; other apps: an MCP server at `https://app.skiss.co/mcp`) and wait.
 
 ## 1. Target and reference
@@ -19,13 +17,15 @@ Score a site against references the user chose and saved in Skiss: how close it 
 
 ## 2. Evidence
 
-The checker needs Playwright and axe-core (the project's own, or once in `~/.cache/skiss`: `mkdir -p ~/.cache/skiss && cd ~/.cache/skiss && npm init -y >/dev/null && npm i -D playwright axe-core && npx playwright install chromium`).
+Measure the target against the reference's Design.md, as build-from-skiss step 4 describes. Open it at 1440px and 390px wide with the browser tool you have (Playwright or Puppeteer in the project, or your own browser tool) and read the computed style of every visible element: text colour, background and border colours, font family, size, weight, line height and letter-spacing, corner radius, padding and gaps. Leave code samples (`pre`, `code`) out. Compare each value with the Design.md's YAML tokens and list every mismatch, with how many elements use it and one example element:
+- a colour more than a hair away (about ΔE 3) from every token colour, component colours included,
+- a font family that isn't a token face (ignore words like "Variable" in the name),
+- a size or weight that isn't on the type scale,
+- a corner that isn't a token radius, and spacing off the grid.
 
-```bash
-node $SKILL/scripts/skiss-check.mjs <url> --design <abs>/.skiss-review/<host>/reference.md --out <abs>/.skiss-review/<host>
-```
+Check accessibility too: run axe-core if the project has it, otherwise at least check text contrast (4.5:1, or 3:1 for 24px and up). Take a screenshot at each width and save the report as `.skiss-review/<host>/report.md`. Also time how fast the main content shows (the largest contentful paint, read before scrolling).
 
-For more than one page, run it per page (home first, then the pages that matter most, at most five) into subfolders.
+For more than one page, measure each (home first, then the pages that matter most, at most five) into subfolders.
 
 **Check the evidence is real before scoring.** Open the first-screen screenshots. A bot challenge, a login wall, an error page or a blank frame means there's nothing to score: stop and say so.
 

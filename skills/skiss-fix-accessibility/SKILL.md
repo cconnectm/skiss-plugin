@@ -7,8 +7,6 @@ description: Fix the accessibility issues Skiss found on a saved site, in the si
 
 Skiss runs an Accessibility check on every page it captures (WCAG A and AA, desktop and phone): what to fix first, then every issue with why it matters, how to fix it, and the element it was found on. This skill turns that list into fixes in the user's code, checks each one in a real browser, and tells the user how to confirm it in Skiss.
 
-**Skill root:** the folder holding this file (`$SKILL`; use its absolute path in commands). `scripts/skiss-check.mjs` re-checks the build.
-
 **Needs the Skiss connector** (the `get_accessibility` tool). If it isn't available, tell the user how to connect (Claude: Settings › Connectors › Browse connectors › Skiss; Claude Code: `claude mcp add --transport http skiss https://app.skiss.co/mcp` and a new session; other apps: an MCP server at `https://app.skiss.co/mcp`) and wait. Seeing every issue, not just the summary, is part of Skiss Pro.
 
 ## 1. Read the check
@@ -38,13 +36,7 @@ Each issue comes with a CSS selector and the element's HTML. Find the source:
 
 ## 4. Prove it
 
-Run the site's production build locally and re-check it. The checker needs Playwright and axe-core (the project's own, or once in `~/.cache/skiss`: `mkdir -p ~/.cache/skiss && cd ~/.cache/skiss && npm init -y >/dev/null && npm i -D playwright axe-core && npx playwright install chromium`).
-
-```bash
-node $SKILL/scripts/skiss-check.mjs http://localhost:4400 --design DESIGN.md --out .skiss-check
-```
-
-(No DESIGN.md? Save one first with `get_site_design_md` for the site: the checker needs it, and its token checks show whether a contrast fix moved a colour off the system.) Read the Accessibility section of `.skiss-check/report.md`. Each issue you fixed should be gone at both widths. If one isn't, fix it again before moving on.
+Run the site's production build locally and re-check it in a browser at 1440px and 390px: run axe-core (the project's own, or add it as a dev dependency with the user's OK) on each page you changed. Each issue you fixed should be gone at both widths. If one isn't, fix it again before moving on. If a contrast fix changed a colour, compare it with the project's DESIGN.md from Skiss (if it has one) and update the token there too.
 
 ## 5. Report and close the loop
 

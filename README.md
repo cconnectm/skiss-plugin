@@ -18,7 +18,7 @@ Skiss is a design library for websites. Save a site you admire and Skiss keeps i
 - `skiss-design-md`: save a site's or collection's Design.md into your project as `DESIGN.md`, in the standard DESIGN.md format.
 - `find-references`: find references in your library by words, colour, stack or section type.
 
-**The checker** (`scripts/skiss-check.mjs`, shipped inside the skills that use it). It opens a page at 1440px and 390px, reads the computed style of every visible element, and lists each colour, font, type size, weight, corner and spacing value that isn't in a Design.md, with how often it's used and an example element. It also runs axe-core and times the largest paint. Measured, not guessed: the same idea as Skiss itself, applied to what you build.
+**The full version.** A checker script that does the measuring in one command (`skiss-check.mjs`) lives on the [`full`](https://github.com/cconnectm/skiss-plugin/tree/full) branch. Install it with `npx skills add https://github.com/cconnectm/skiss-plugin/tree/full -g`. It joins this plugin once the Skiss organisation is Verified in Claude's directory, which plugins that ship scripts need.
 
 **Commands**
 
@@ -42,12 +42,12 @@ Skiss is a design library for websites. Save a site you admire and Skiss keeps i
    **Any agent (Claude Code, Cursor, Codex, Gemini CLI and more), skills only:**
 
    ```bash
-   npx skills add cconnectm/skiss-plugin -g
+   npx skills add https://github.com/cconnectm/skiss-plugin/tree/full -g
    ```
 
    Then connect the Skiss server in that app: `claude mcp add --transport http skiss https://app.skiss.co/mcp` in Claude Code, or an MCP server at `https://app.skiss.co/mcp` in other apps.
 
-   The checker needs Node 20+, Playwright and axe-core. The skills use the project's own when it has them, and otherwise install them once into `~/.cache/skiss`, never into your project.
+   The checks need a browser tool the agent can use, like Playwright, and axe-core for accessibility.
 3. Ask something like "build a pricing section from my Fintech collection", or run `/skiss:build stripe.com a signup page`.
 
 Skiss Free includes 30 agent calls every 30 days and a Design.md for any single site. Pro adds unlimited calls and Design.mds blended from a whole collection, and new accounts can try Pro for 14 days with no card.
@@ -60,7 +60,7 @@ Skiss Free includes 30 agent calls every 30 days and a Design.md for any single 
 - What Skiss sends back: data from your own library only, such as site names, measured values, Design.md files and pictures of each site's first screen. No other account's data is reachable.
 - Access is read-only. Claude can't add, tag, edit or delete anything in Skiss.
 - You can switch access off or revoke it any time in Skiss under **Agent access**, which also shows the last 30 days of calls.
-- The skills and commands are instructions plus the checker script. The checker runs on your computer: it opens the page you point it at in a local browser and writes its report next to your project. It sends nothing to Skiss or anyone else.
+- The skills and commands are plain instructions. Checks run on your computer, in a local browser, and send nothing to Skiss or anyone else.
 
 Privacy policy: [app.skiss.co/privacy](https://app.skiss.co/privacy). Terms: [app.skiss.co/terms](https://app.skiss.co/terms).
 
