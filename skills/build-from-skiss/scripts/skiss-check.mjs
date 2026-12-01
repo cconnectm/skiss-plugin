@@ -159,6 +159,9 @@ try {
     page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => page.goto(url, { waitUntil: 'load', timeout: 60000 }));
     await page.waitForTimeout(1200);
+    // The largest paint is read before the scroll-through: scrolling paints lazy images further down, which would
+    // count as later, larger paints (a scripted scroll isn't user input, so it doesn't stop the measurement).
+    const lcp = Math.round(await page.evaluate(() => window.__lcp || 0));
     // Scroll through once so lazy sections render, then back to the top.
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });
     await page.waitForTimeout(500);
@@ -167,7 +170,6 @@ try {
     const full = await page.evaluate(() => document.body.scrollHeight);
     await page.screenshot({ path: path.join(out, tag + '-page.png'), fullPage: full <= 8000, clip: full > 8000 ? { x: 0, y: 0, width: w, height: 8000 } : undefined });
     const data = await page.evaluate(collect);
-    const lcp = Math.round(await page.evaluate(() => window.__lcp || 0));
     let axe = null;
     if (axeSource) {
       await page.addScriptTag({ content: axeSource });
