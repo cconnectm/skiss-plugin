@@ -1,7 +1,7 @@
 {
   "name": "skiss",
   "description": "Build from the websites you've saved in Skiss, then prove it matches. Search your library, pull a Design.md measured from a site's own CSS, build in that style, check the build in a real browser against the same measurements, review any site against your references, and fix accessibility issues Skiss found.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "mcpServers": "./.mcp.json",
   "author": {
     "name": "Skiss",
