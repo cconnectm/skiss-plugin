@@ -168,7 +168,7 @@ try {
     const tag = w + 'px';
     await page.screenshot({ path: path.join(out, tag + '-first-screen.png') });
     const full = await page.evaluate(() => document.body.scrollHeight);
-    await page.screenshot({ path: path.join(out, tag + '-page.png'), fullPage: full <= 8000, clip: full > 8000 ? { x: 0, y: 0, width: w, height: 8000 } : undefined });
+    await page.screenshot({ path: path.join(out, tag + '-page.png'), fullPage: true, clip: full > 8000 ? { x: 0, y: 0, width: w, height: 8000 } : undefined });
     const data = await page.evaluate(collect);
     let axe = null;
     if (axeSource) {
